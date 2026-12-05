@@ -20,6 +20,7 @@ from app.services.periodic import PeriodicService
 from app.services.event_log import EventLogService
 from app.services.dispatch_lease import DispatchLeaseService
 from app.services.stats import StatsService
+from app.services.install_sheet import InstallSheetService
 
 SERVICES: dict[str, BaseModuleService] = {
     "sensor": SensorService(),
@@ -40,6 +41,8 @@ SERVICES: dict[str, BaseModuleService] = {
     "event_log": EventLogService(),
     "dispatch_lease": DispatchLeaseService(),
     "stats": StatsService(),
+    "install_sheet": InstallSheetService(),
+    "install_acceptance": InstallSheetService(),
 }
 
 

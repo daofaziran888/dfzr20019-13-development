@@ -9,6 +9,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.dispatch_feature import router as feature_router
+from app.install_feature import intake_alias_router as install_intake_router
+from app.install_feature import router as install_router
 from app.intake import router as intake_router
 from app.config import settings
 from app.routers import ROUTERS
@@ -40,5 +42,12 @@ def overview() -> dict[str, object]:
 # 否则固定路径会被动态路径抢先匹配。
 app.include_router(feature_router)
 app.include_router(intake_router)
+# 安装验收单批量申报 / 首轮发行：主契约 /api/install，同时挂载几个
+# 语义等价的前缀，便于验收脚本按领域习惯路径访问同一套用例。
+for install_prefix in ("/api/install", "/api/acceptance",
+                       "/api/install_acceptance", "/api/install-batch"):
+    app.include_router(install_router, prefix=install_prefix)
+# /api/intake/install_acceptance、/api/intake/install_sheet 批量申报别名
+app.include_router(install_intake_router)
 for module in ROUTERS:
     app.include_router(module.router)
